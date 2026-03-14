@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pharma Stock - Login & Register</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="stok obat.css">
+</head>
+<body class="flex items-center justify-center h-screen bg-gray-50">
+    
+    <div class="glass-card p-10 rounded-[2.5rem] shadow-2xl w-full max-w-md border border-white/50 bg-white/80 backdrop-blur-md">
+        <div class="text-center mb-8">
+            <div class="flex justify-center mb-4">
+                <img src="https://cdn-icons-png.flaticon.com/512/883/883356.png" alt="Logo" class="w-16 h-16">
+            </div>
+            <h2 id="authTitle" class="text-3xl font-extrabold text-gray-800">Selamat <span class="text-blue-600">Datang</span></h2>
+            <p id="authSubtitle" class="text-gray-600 text-sm mt-2 font-medium">Silakan masuk untuk mengelola apotek.</p>
+        </div>
+        
+        <form id="authForm" class="space-y-4">
+            <div>
+                <label class="block text-[11px] font-bold text-gray-400 uppercase tracking-widest mb-1 ml-1">Username</label>
+                <div class="relative">
+                    <i class="fas fa-user absolute left-4 top-1/2 -translate-y-1/2 text-gray-300"></i>
+                    <input type="text" id="username" required 
+                        class="w-full pl-11 pr-4 py-3.5 border border-gray-200 rounded-2xl outline-none focus:ring-4 focus:ring-blue-500/10 focus:border-blue-500 transition-all font-semibold text-gray-700" 
+                        placeholder="Username">
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-[11px] font-bold text-gray-400 uppercase tracking-widest mb-1 ml-1">Password</label>
+                <div class="relative">
+                    <i class="fas fa-lock absolute left-4 top-1/2 -translate-y-1/2 text-gray-300"></i>
+                    <input type="password" id="password" required 
+                        class="w-full pl-11 pr-4 py-3.5 border border-gray-200 rounded-2xl outline-none focus:ring-4 focus:ring-blue-500/10 focus:border-blue-500 transition-all font-semibold text-gray-700" 
+                        placeholder="••••••••">
+                </div>
+            </div>
+            
+            <button type="submit" id="submitBtn" 
+                class="w-full bg-blue-600 text-white py-4 rounded-2xl font-black hover:bg-blue-700 hover:shadow-xl hover:shadow-blue-200 transition-all active:scale-[0.98] mt-4 shadow-lg shadow-blue-100 uppercase tracking-widest">
+                MASUK 
+            </button>
+        </form>
+
+        <div class="mt-8 text-center">
+            <p id="toggleText" class="text-sm text-gray-500">
+                Belum punya akun? 
+                <button onclick="toggleAuth()" class="text-blue-600 font-bold hover:underline transition-all">Daftar Sekarang</button>
+            </p>
+        </div>
+
+        <p class="text-center text-[10px] text-gray-300 font-bold mt-10 uppercase tracking-widest">
+            &copy; 2026 Pharma Stock System
+        </p>
+    </div>
+
+    <script>
+        let isLogin = true;
+
+        function toggleAuth() {
+            isLogin = !isLogin;
+            const title = document.getElementById('authTitle');
+            const subtitle = document.getElementById('authSubtitle');
+            const btn = document.getElementById('submitBtn');
+            const toggleText = document.getElementById('toggleText');
+
+            if (isLogin) {
+                title.innerHTML = 'Selamat <span class="text-blue-600">Datang</span>';
+                subtitle.innerText = 'Silakan masuk untuk mengelola apotek.';
+                btn.innerText = 'MASUK KE SISTEM';
+                toggleText.innerHTML = 'Belum punya akun? <button onclick="toggleAuth()" class="text-blue-600 font-bold hover:underline">Daftar Sekarang</button>';
+            } else {
+                title.innerHTML = 'Buat <span class="text-blue-600">Akun Baru</span>';
+                subtitle.innerText = 'Daftar sebagai Administrator Apotek.';
+                btn.innerText = 'DAFTARKAN AKUN';
+                toggleText.innerHTML = 'Sudah punya akun? <button onclick="toggleAuth()" class="text-blue-600 font-bold hover:underline">Masuk Saja</button>';
+            }
+            document.getElementById('authForm').reset();
+        }
+
+        function loginAndRedirect(username) {
+            localStorage.setItem('isLoggedIn', 'true');
+            localStorage.setItem('currentUser', username);
+            
+            const btn = document.getElementById('submitBtn');
+            btn.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i> MENGALIHKAN...';
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                window.location.href = 'lobby.html';
+            }, 500);
+        }
+
+        document.getElementById('authForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const user = document.getElementById('username').value.trim();
+            const pass = document.getElementById('password').value;
+            let registeredUsers = JSON.parse(localStorage.getItem('usersList')) || [];
+
+            if (isLogin) {
+                const foundUser = registeredUsers.find(u => u.username === user);
+                
+                if (foundUser) {
+                    if (foundUser.password === pass) {
+                        loginAndRedirect(user);
+                    } else {
+                        alert("⚠️ Password salah!");
+                    }
+                } else if (user === 'Admin' && pass === '123') {
+                    loginAndRedirect(user);
+                } else {
+                    alert("❌ Akun tidak ditemukan. Silakan klik 'Daftar Sekarang' dulu.");
+                }
+            } else {
+                const userExists = registeredUsers.some(u => u.username === user);
+                
+                if (userExists) {
+                    alert("❌ Username sudah dipakai!");
+                } else {
+                    registeredUsers.push({ username: user, password: pass });
+                    localStorage.setItem('usersList', JSON.stringify(registeredUsers));
+                    
+                    alert("✅ Akun berhasil dibuat! Menghubungkan ke sistem...");
+                    loginAndRedirect(user); 
+                }
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pharma Stock - Profil Akun</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            background: #f0f4f8;
+            background-image: radial-gradient(#3b82f6 0.5px, transparent 0.5px);
+            background-size: 24px 24px;
+            background-attachment: fixed;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+
+        .profile-banner {
+            background: linear-gradient(135deg, #3b82f6 0%, #1e40af 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .profile-banner::after {
+            content: '';
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            width: 120px;
+            height: 120px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+        }
+
+        .avatar-container {
+            position: relative;
+            top: -50px;
+        }
+
+        .avatar-main {
+            border: 6px solid #fff;
+            box-shadow: 0 15px 35px -5px rgba(59, 130, 246, 0.2);
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .avatar-main:hover {
+            transform: scale(1.08) rotate(2deg);
+        }
+
+        .custom-input {
+            transition: all 0.3s ease;
+        }
+
+        .custom-input:focus {
+            background: white;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+        }
+    </style>
+</head>
+<body class="min-h-screen py-12 px-4">
+
+    <div class="max-w-2xl mx-auto">
+        <a href="lobby.html" class="inline-flex items-center gap-2 text-blue-600 font-bold mb-8 hover:gap-3 transition-all group">
+            <i class="fas fa-chevron-left bg-blue-100 p-2 rounded-lg group-hover:bg-blue-600 group-hover:text-white transition"></i> 
+            Kembali ke Dashboard
+        </a>
+
+        <div class="glass-card rounded-[2.5rem] overflow-hidden shadow-2xl shadow-blue-900/10 border-white">
+            
+            <div class="profile-banner h-44 flex items-center justify-center">
+                <i class="fas fa-notes-medical text-white/10 text-9xl absolute -right-4 top-0"></i>
+                <i class="fas fa-user-md text-white/20 text-7xl"></i>
+            </div>
+
+            <div class="px-8 pb-12">
+                <div class="avatar-container flex flex-col items-center">
+                    <div id="userInitialLarge" class="w-32 h-32 bg-white text-blue-600 text-6xl font-black flex items-center justify-center rounded-[2.5rem] avatar-main mb-4">
+                        A
+                    </div>
+                    <div class="text-center">
+                        <h2 id="profileFullName" class="text-3xl font-black text-gray-800 tracking-tight">Anin</h2>
+                        <div class="flex items-center gap-2 mt-1 justify-center">
+                            <span class="px-3 py-1 bg-green-100 text-green-600 text-[10px] font-bold rounded-full uppercase tracking-widest border border-green-200">
+                                <i class="fas fa-shield-alt mr-1"></i> Terverifikasi
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4 mb-10">
+                    <div class="bg-blue-50/50 p-4 rounded-2xl border border-blue-100 flex items-center gap-4 group hover:bg-white transition">
+                        <div class="w-10 h-10 bg-blue-600 text-white rounded-xl flex items-center justify-center shadow-lg shadow-blue-200">
+                            <i class="fas fa-user-tag text-xs"></i>
+                        </div>
+                        <div>
+                            <p class="text-[9px] text-gray-400 font-bold uppercase tracking-tighter">Posisi Utama</p>
+                            <p class="font-bold text-gray-700 text-sm">Apoteker</p>
+                        </div>
+                    </div>
+                    <div class="bg-green-50/50 p-4 rounded-2xl border border-green-100 flex items-center gap-4 group hover:bg-white transition">
+                        <div class="w-10 h-10 bg-green-500 text-white rounded-xl flex items-center justify-center shadow-lg shadow-green-200">
+                            <i class="fas fa-clock text-xs"></i>
+                        </div>
+                        <div>
+                            <p class="text-[9px] text-gray-400 font-bold uppercase tracking-tighter">Status Akun</p>
+                            <p class="font-bold text-gray-700 text-sm">Aktif</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-6">
+                    <div class="flex items-center gap-3 mb-2">
+                        <div class="h-px bg-gray-200 flex-grow"></div>
+                        <span class="text-[10px] font-bold text-gray-400 uppercase tracking-[0.3em]">Detail Informasi</span>
+                        <div class="h-px bg-gray-200 flex-grow"></div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div class="space-y-2">
+                            <label class="block text-[11px] font-bold text-gray-500 uppercase ml-1">Nama Lengkap</label>
+                            <div class="relative group">
+                                <i class="fas fa-id-badge absolute left-4 top-1/2 -translate-y-1/2 text-gray-300 group-focus-within:text-blue-500 transition"></i>
+                                <input type="text" id="editUsername" 
+                                    class="w-full pl-12 pr-4 py-3.5 bg-gray-50/50 border border-gray-200 rounded-2xl outline-none custom-input font-bold text-gray-700" 
+                                    placeholder="Nama Anda">
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="block text-[11px] font-bold text-gray-500 uppercase ml-1">Email Profesional</label>
+                            <div class="relative group">
+                                <i class="fas fa-envelope absolute left-4 top-1/2 -translate-y-1/2 text-gray-300 group-focus-within:text-blue-500 transition"></i>
+                                <input type="email" id="editEmail" 
+                                    class="w-full pl-12 pr-4 py-3.5 bg-gray-50/50 border border-gray-200 rounded-2xl outline-none custom-input font-bold text-gray-700" 
+                                    placeholder="email@apotek.com">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div class="space-y-2">
+                            <label class="block text-[11px] font-bold text-gray-500 uppercase ml-1">No. WhatsApp</label>
+                            <div class="relative group">
+                                <i class="fas fa-phone-alt absolute left-4 top-1/2 -translate-y-1/2 text-gray-300 group-focus-within:text-blue-500 transition"></i>
+                                <input type="text" id="editPhone" 
+                                    class="w-full pl-12 pr-4 py-3.5 bg-gray-50/50 border border-gray-200 rounded-2xl outline-none custom-input font-bold text-gray-700" 
+                                    placeholder="08xx-xxxx-xxxx">
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="block text-[11px] font-bold text-gray-500 uppercase ml-1">No. Izin Apoteker (SIA)</label>
+                            <div class="relative group">
+                                <i class="fas fa-certificate absolute left-4 top-1/2 -translate-y-1/2 text-gray-300 group-focus-within:text-blue-500 transition"></i>
+                                <input type="text" id="editSia" 
+                                    class="w-full pl-12 pr-4 py-3.5 bg-gray-50/50 border border-gray-200 rounded-2xl outline-none custom-input font-bold text-gray-700" 
+                                    placeholder="SIA/2026/xxx">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label class="block text-[11px] font-bold text-gray-500 uppercase ml-1">Alamat Cabang</label>
+                        <div class="relative group">
+                            <i class="fas fa-map-marker-alt absolute left-4 top-4 text-gray-300 group-focus-within:text-blue-500 transition"></i>
+                            <textarea id="editAddress" rows="2" 
+                                class="w-full pl-12 pr-4 py-3.5 bg-gray-50/50 border border-gray-200 rounded-2xl outline-none custom-input font-bold text-gray-700 resize-none" 
+                                placeholder="Tuliskan alamat lengkap apotek..."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="pt-6 grid grid-cols-1 gap-3">
+                        <button onclick="saveProfileUpdate()" 
+                            class="w-full bg-blue-600 text-white py-4 rounded-2xl font-black hover:bg-blue-700 shadow-xl shadow-blue-200 transition-all active:scale-[0.98] flex items-center justify-center gap-3 group">
+                            <i class="fas fa-save opacity-50 group-hover:opacity-100 transition"></i>
+                            SIMPAN SEMUA PERUBAHAN
+                        </button>
+                        
+                        <button onclick="logout()" 
+                            class="w-full bg-red-50 text-red-500 py-4 rounded-2xl font-bold hover:bg-red-100 transition-all flex items-center justify-center gap-2">
+                            <i class="fas fa-power-off"></i>
+                            Keluar 
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <p class="text-center text-gray-400 text-[10px] mt-10 font-bold uppercase tracking-[0.3em]">
+            &copy; 2026 Pharma Stock System &bull; Intelligent Medicine Management
+        </p>
+    </div>
+
+    <script src="stok obat.js"></script>
+    <script>
+        window.onload = function() {
+            if (typeof checkLogin === 'function') checkLogin();
+            
+            const user = localStorage.getItem('currentUser') || 'Anin';
+            const email = localStorage.getItem('userEmail') || '';
+            const phone = localStorage.getItem('userPhone') || '';
+            const sia = localStorage.getItem('userSia') || '';
+            const address = localStorage.getItem('userAddress') || '';
+            
+            document.getElementById('profileFullName').innerText = user;
+            const initial = user.charAt(0).toUpperCase();
+            document.getElementById('userInitialLarge').innerText = initial;
+
+            document.getElementById('editUsername').value = user;
+            document.getElementById('editEmail').value = email;
+            document.getElementById('editPhone').value = phone;
+            document.getElementById('editSia').value = sia;
+            document.getElementById('editAddress').value = address;
+        };
+
+        function saveProfileUpdate() {
+            const user = document.getElementById('editUsername').value;
+            const email = document.getElementById('editEmail').value;
+            const phone = document.getElementById('editPhone').value;
+            const sia = document.getElementById('editSia').value;
+            const address = document.getElementById('editAddress').value;
+
+            if (user.trim() !== "") {
+
+                localStorage.setItem('currentUser', user);
+                localStorage.setItem('userEmail', email);
+                localStorage.setItem('userPhone', phone);
+                localStorage.setItem('userSia', sia);
+                localStorage.setItem('userAddress', address);
+                
+                const btn = event.currentTarget;
+                const originalText = btn.innerHTML;
+                btn.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i> Menghubungkan ke Server...';
+                btn.disabled = true;
+                
+                setTimeout(() => {
+                    alert("Seluruh data profil berhasil disinkronkan!");
+                    location.reload();
+                }, 1000);
+            } else {
+                alert("Nama Lengkap wajib diisi!");
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pharma Stock - Kelola Stok</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="stok obat.css">
+</head>
+<body class="bg-gray-50 min-h-screen"> 
+    <div class="container mx-auto p-6">
+        <div class="flex justify-between items-center mb-8">
+            <div>
+                <a href="lobby.html" class="text-blue-600 hover:underline font-bold flex items-center gap-2">
+                    <i class="fas fa-arrow-left"></i> Kembali ke Lobby
+                </a>
+                <h2 class="text-3xl font-extrabold mt-2 text-gray-800">Inventaris Obat</h2>
+                <p class="text-gray-500 text-sm">Kelola kategori, stok, dan masa kadaluarsa obat.</p>
+            </div>
+            <button onclick="toggleModal()" class="bg-blue-600 text-white px-6 py-2 rounded-xl hover:bg-blue-700 shadow-lg transition active:scale-95 flex items-center gap-2"> 
+                <i class="fas fa-plus"></i> Tambah Stok 
+            </button>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-xl overflow-hidden border border-gray-100">
+            <table class="w-full text-left border-collapse">
+                <thead class="bg-gray-50 border-b border-gray-100">
+                    <tr>
+                        <th class="p-4 text-gray-600 font-bold uppercase text-xs tracking-wider">Nama Obat & Kategori</th>
+                        <th class="p-4 text-gray-600 font-bold uppercase text-xs tracking-wider">Jumlah Stok</th>
+                        <th class="p-4 text-gray-600 font-bold uppercase text-xs tracking-wider">Expired</th>
+                        <th class="p-4 text-gray-600 font-bold uppercase text-xs tracking-wider text-center">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="stokTableBody" class="divide-y divide-gray-50">
+                    </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div id="modal" class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+        <div class="bg-white p-8 rounded-[2rem] w-full max-w-md shadow-2xl transform transition-all">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-xl font-black text-gray-800 uppercase tracking-tight">Tambah Obat Baru</h3>
+                <button onclick="toggleModal()" class="text-gray-400 hover:text-gray-600">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-xs font-black text-gray-500 uppercase mb-1 ml-1">Nama Obat</label>
+                    <input type="text" id="namaObat" placeholder="Contoh: Paracetamol 500mg" 
+                        class="w-full p-3 bg-gray-50 border border-gray-100 rounded-xl outline-none focus:ring-2 focus:ring-blue-500 transition">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-black text-gray-500 uppercase mb-1 ml-1">Kategori Obat</label>
+                    <select id="kategoriObat" class="w-full p-3 bg-gray-50 border border-gray-100 rounded-xl outline-none focus:ring-2 focus:ring-blue-500 transition">
+                        <option value="Obat Bebas">Obat Bebas (Hijau)</option>
+                        <option value="Obat Bebas Terbatas">Obat Bebas Terbatas (Biru)</option>
+                        <option value="Obat Keras">Obat Keras (Merah/G)</option>
+                        <option value="Alat Kesehatan">Alat Kesehatan</option>
+                    </select>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-black text-gray-500 uppercase mb-1 ml-1">Jumlah Stok</label>
+                        <input type="number" id="jumlahObat" placeholder="0" 
+                            class="w-full p-3 bg-gray-50 border border-gray-100 rounded-xl outline-none focus:ring-2 focus:ring-blue-500 transition">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-black text-gray-500 uppercase mb-1 ml-1">Tgl Expired</label>
+                        <input type="date" id="tglExpired" 
+                            class="w-full p-3 bg-gray-50 border border-gray-100 rounded-xl outline-none focus:ring-2 focus:ring-blue-500 transition text-sm">
+                    </div>
+                </div>
+
+                <div class="flex gap-3 pt-4">
+                    <button onclick="simpanObat()" class="flex-1 bg-blue-600 text-white py-3 rounded-xl font-bold hover:bg-blue-700 shadow-lg shadow-blue-100 transition active:scale-95">
+                        Simpan Data
+                    </button>
+                    <button onclick="toggleModal()" class="flex-1 bg-gray-100 text-gray-500 py-3 rounded-xl font-bold hover:bg-gray-200 transition">
+                        Batal
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="stok obat.js"></script>
+    <script>
+        // Memastikan tabel langsung dirender saat halaman dibuka
+        window.addEventListener('DOMContentLoaded', () => {
+            if (typeof renderTable === 'function') renderTable();
+        });
+    </script>
+</body>
+</html>
